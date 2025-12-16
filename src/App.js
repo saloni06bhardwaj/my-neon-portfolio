@@ -1,25 +1,38 @@
-import logo from './logo.svg';
-import './App.css';
+// src/App.js
 
+import GlobalStyles from './components/GlobalStyles';
+import Hero from './components/Hero/Hero';
+import Projects from './components/Projects/Projects';
+import Header from './components/Header/Header';
+import Separator from './components/Separator/Separator'; // <-- Import Separator
+import { motion } from 'framer-motion';
+import About from './components/About/About';
+import Contact from './components/Contact/Contact';
+import Footer from './components/Footer/Footer';
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <GlobalStyles />
+      <Header />
+      <motion.main>
+        <motion.main
+        initial={{ opacity: 0, scale: 0.98 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.8, ease: "easeOut", delay: 0.7 }} /* Delay after header loads */
+      >
+        <Hero />
+        
+        <Separator /> {/* <-- Separator after Hero */}
+        
+        <Projects /> 
+        
+        <Separator /> {/* <-- Separator after Projects */}
+        <About />
+        <Contact />
+        <Footer />
+      </motion.main>
+        </motion.main>
+   </>
   );
 }
-
-export default App;
+export default App ;
